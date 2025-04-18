@@ -573,10 +573,16 @@ LogAccess(user);
 #### 🔹 После логических блоков try-catch-finally
 
 ```csharp
-if (!user.IsActive)
-    return;
+try
+{
+    Execute();
+}
+catch (Exception ex)
+{
+    LogError(ex);
+}
 
-LogAccess(user);
+Console.WriteLine("Завершено.");
 ```
 
 ### 🚫 Чего избегать
